@@ -1,0 +1,237 @@
+/* Specific Styles for Quiz Flow */
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        .question-card {
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            animation: slideUp 0.4s ease-out;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .question-card h2 {
+            font-size: 22px;
+            margin-bottom: 30px;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-btn {
+            padding: 25px 15px;
+            border: 2px solid transparent;
+            border-radius: 18px;
+            background: var(--bg);
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            color: var(--text);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+            background: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(78, 84, 200, 0.15);
+        }
+
+        .option-btn i {
+            font-size: 28px;
+        }
+
+        /* Scenario Section */
+        .scenario-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(240, 242, 255, 0.9));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 50px 30px;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            animation: zoomIn 0.5s ease;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scenario-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .scenario-icon {
+            font-size: 54px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: inline-block;
+            background: #eef2ff;
+            padding: 15px;
+            border-radius: 50%;
+        }
+
+        .scenario-opts {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 35px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .scenario-btn {
+            padding: 18px;
+            border-radius: 15px;
+            border: none;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: var(--text);
+        }
+
+        .scenario-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(78, 84, 200, 0.25);
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Tip Card Styles (Retained) */
+        .tip-card .material-icons-round {
+            margin-bottom: 15px;
+            font-size: 64px;
+        }
+
+        .icon-friends {
+            color: #FF9F43;
+        }
+
+        .icon-family {
+            color: #FF6B6B;
+        }
+
+        .icon-school {
+            color: #48dbfb;
+        }
+
+        .icon-me {
+            color: #f368e0;
+        }
+
+        .icon-internet {
+            color: #54a0ff;
+        }
+
+        /* Floating Buttons */
+        .floating-theme-btn,
+        .floating-home-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--surface);
+            color: var(--text);
+            border: none;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+            z-index: 1000;
+            text-decoration: none;
+            /* For link */
+        }
+
+        .floating-home-btn {
+            bottom: 80px;
+            background: var(--bg);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Home button slightly differ to differentiate? Or maybe use surface */
+
+        .floating-theme-btn:hover,
+        .floating-home-btn:hover {
+            transform: scale(1.1);
+        }

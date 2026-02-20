@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - Peerlytix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='peerlytix.css') }}">
+    <link rel="stylesheet" href="/static/adminpage.css">
+    
+</head>
+
+<body>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <h1 class="brand-title">Peerlytix</h1>
+
+    <div class="dashboard-container">
+        <div class="header">
+            <h1>Admin Dashboard</h1>
+            <a href="/" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+
+        <!-- Branding Top -->
+
+
+        <!-- Stats Row -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>{{ stats.total_users }}</h3>
+                <p>Total Users</p>
+            </div>
+            <div class="stat-card">
+                <h3>{{ stats.roles | length }}</h3>
+                <p>User Roles</p>
+            </div>
+            <!-- Average Age simple calc -->
+            {% set total_age = stats.ages | sum %}
+            {% set count_age = stats.ages | length %}
+            <div class="stat-card">
+                <h3>{{ (total_age / count_age) | round(1) if count_age > 0 else 0 }}</h3>
+                <p>Avg. Age</p>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="content-section" style="margin-bottom: 30px;">
+            <h2>Analytics Overview</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-around;">
+                <div style="flex: 1; min-width: 300px; max-width: 400px;">
+                    <canvas id="roleChart"></canvas>
+                </div>
+                <div style="flex: 1; min-width: 300px; max-width: 400px;">
+                    <canvas id="genderChart"></canvas>
+                </div>
+                <div style="flex: 1; min-width: 300px; max-width: 400px;">
+                    <canvas id="ageChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Table -->
+        <div class="content-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="margin: 0; border: none;">User Management</h2>
+                <!-- Tools Bar: Search & Filter -->
+                <div style="display: flex; gap: 10px;">
+                    <div style="position: relative;">
+                        <i class="fas fa-search" style="position: absolute; left: 10px; top: 10px; color: #aaa;"></i>
+                        <input type="text" id="searchInput" placeholder="Search..."
+                            style="padding: 10px 10px 10px 35px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px;">
+                    </div>
+
+                    <!-- Custom Dropdown HTML Structure -->
+                    <div class="custom-dropdown-root" id="roleDropdown">
+                        <input type="hidden" id="roleFilterValue" value="all">
+                        <div class="custom-dropdown-btn" onclick="toggleDropdown()">
+                            <span id="selectedRoleText">All Roles</span>
+                            <i class="fas fa-chevron-down" style="font-size: 12px;"></i>
+                        </div>
+                        <div class="custom-dropdown-list" id="roleList">
+                            <div class="custom-dropdown-item selected" onclick="selectRole('all', 'All Roles')">All
+                                Roles</div>
+                            <div class="custom-dropdown-item" onclick="selectRole('child', 'Child')">Child</div>
+                            <div class="custom-dropdown-item" onclick="selectRole('teen', 'Teen')">Teen</div>
+                            <div class="custom-dropdown-item" onclick="selectRole('adult', 'Adult')">Adult</div>
+                            <div class="custom-dropdown-item" onclick="selectRole('adultplus', 'Adult Plus')">Adult Plus
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table id="usersTable" style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #f8f9fa; text-align: left;">
+                            <th style="padding: 12px; border-bottom: 2px solid #ddd;">ID</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #ddd;">Name</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #ddd;">Username</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #ddd;">Role</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #ddd;">Age/Gender</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #ddd;">Contact</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #ddd;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        {% for user in users %}
+                        <tr id="row-{{ user.id }}" class="user-row" data-role="{{ user.role }}"
+                            style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 12px;">{{ user.id }}</td>
+                            <td style="padding: 12px;" class="searchable">{{ user.fname }} {{ user.lname }}</td>
+                            <td style="padding: 12px;" class="searchable">{{ user.username }}</td>
+                            <td style="padding: 12px;">
+                                <span
+                                    style="background: #eef2ff; color: #4e54c8; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600;">
+                                    {{ user.role }}
+                                </span>
+                            </td>
+                            <td style="padding: 12px;">{{ user.age }} / {{ user.gender }}</td>
+                            <td style="padding: 12px;" class="searchable">
+                                <div style="font-size: 13px;">{{ user.email }}</div>
+                                <div style="font-size: 12px; color: #777;">{{ user.mobile }}</div>
+                            </td>
+                            <td style="padding: 12px;">
+                                <button onclick="deleteUser('{{ user.id }}')"
+                                    style="background: #ffecf0; color: #e73c7e; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 13px;">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% if users|length == 0 %}
+                <p style="text-align: center; color: #777; margin-top: 20px;">No users found.</p>
+                {% endif %}
+                <p id="noResults" style="text-align: center; color: #777; margin-top: 20px; display: none;">No matching
+                    users found.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Payload for JS -->
+    <script type="application/json" id="stats-data">
+        {{ stats | tojson | safe }}
+    </script>
+
+    <script>
+        // Parse Data securely from DOM
+        const stats = JSON.parse(document.getElementById('stats-data').textContent);
+        const roleData = stats.roles;
+        const genderData = stats.genders;
+        const ageList = stats.ages;
+
+        // Role Chart (Peer Type) - Pie
+        new Chart(document.getElementById('roleChart'), {
+            type: 'doughnut',
+            data: {
+                labels: Object.keys(roleData),
+                datasets: [{
+                    label: 'Users per Role',
+                    data: Object.values(roleData),
+                    backgroundColor: ['#4e54c8', '#8f94fb', '#23a6d5', '#23d5ab', '#ee7752'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                plugins: { title: { display: true, text: 'Peer Type Distribution' } }
+            }
+        });
+
+        // Gender Chart - Pie
+        new Chart(document.getElementById('genderChart'), {
+            type: 'pie',
+            data: {
+                labels: Object.keys(genderData),
+                datasets: [{
+                    label: 'Gender Ratio',
+                    data: Object.values(genderData),
+                    backgroundColor: ['#e73c7e', '#36a2eb', '#ffce56', '#4bc0c0'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                plugins: { title: { display: true, text: 'Gender Ratio' } }
+            }
+        });
+
+        // Age Chart - Histogram
+        const ageBuckets = { 'Under 18': 0, '18-25': 0, '26-40': 0, '40+': 0 };
+        ageList.forEach(a => {
+            if (a < 18) ageBuckets['Under 18']++;
+            else if (a <= 25) ageBuckets['18-25']++;
+            else if (a <= 40) ageBuckets['26-40']++;
+            else ageBuckets['40+']++;
+        });
+
+        new Chart(document.getElementById('ageChart'), {
+            type: 'bar',
+            data: {
+                labels: Object.keys(ageBuckets),
+                datasets: [{
+                    label: 'Age Distribution',
+                    data: Object.values(ageBuckets),
+                    backgroundColor: '#23d5ab',
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { title: { display: true, text: 'Age Demographics' } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+
+        // Delete User Function
+        function deleteUser(id) {
+            if (!confirm("Are you sure you want to delete this user? Action cannot be undone.")) return;
+
+            fetch(`/admin/delete_user/${id}`, { method: 'DELETE' })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        document.getElementById(`row-${id}`).remove();
+                    } else {
+                        alert("Failed to delete user");
+                    }
+                })
+                .catch(err => console.error(err));
+        }
+
+        // Search and Filter Functionality
+        const searchInput = document.getElementById('searchInput');
+        const roleFilterValue = document.getElementById('roleFilterValue');
+        const tableRows = document.querySelectorAll('.user-row');
+        const noResults = document.getElementById('noResults');
+        const roleList = document.getElementById('roleList');
+        const roleBtn = document.querySelector('.custom-dropdown-btn');
+
+        function toggleDropdown() {
+            const isVisible = roleList.style.display === 'block';
+            roleList.style.display = isVisible ? 'none' : 'block';
+            roleBtn.style.borderColor = isVisible ? '#ddd' : '#4e54c8';
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function (e) {
+            const dropdown = document.getElementById('roleDropdown');
+            if (!dropdown.contains(e.target)) {
+                roleList.style.display = 'none';
+                roleBtn.style.borderColor = '#ddd';
+            }
+        });
+
+        function selectRole(value, text) {
+            document.getElementById('roleFilterValue').value = value;
+            document.getElementById('selectedRoleText').innerText = text;
+
+            // Visual selection update
+            document.querySelectorAll('.custom-dropdown-item').forEach(item => {
+                item.classList.remove('selected');
+                if (item.innerText === text) item.classList.add('selected');
+            });
+
+            roleList.style.display = 'none';
+            roleBtn.style.borderColor = '#ddd';
+            filterUsers();
+        }
+
+        function filterUsers() {
+            const query = searchInput.value.toLowerCase();
+            const role = roleFilterValue.value;
+            let visibleCount = 0;
+
+            tableRows.forEach(row => {
+                const rowRole = row.getAttribute('data-role');
+                // Create a single string of all searchable text in the row
+                const textContent = Array.from(row.querySelectorAll('.searchable'))
+                    .map(el => el.textContent.toLowerCase())
+                    .join(' ');
+
+                const matchesSearch = textContent.includes(query);
+
+                // Case-insensitive role matching
+                const matchesRole = role === 'all' || rowRole.trim().toLowerCase() === role.trim().toLowerCase();
+
+                if (matchesSearch && matchesRole) {
+                    row.style.display = '';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            // Show 'No Results' message if needed
+            noResults.style.display = visibleCount === 0 && tableRows.length > 0 ? 'block' : 'none';
+        }
+
+        searchInput.addEventListener('input', filterUsers);
+        // roleFilter.addEventListener('change', filterUsers); // Removed native listener
+
+        // Expose functions to window
+        window.toggleDropdown = toggleDropdown;
+        window.selectRole = selectRole;
+    </script>
+</body>
+
+</html>

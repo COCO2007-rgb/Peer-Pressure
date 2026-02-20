@@ -1,0 +1,47 @@
+        .page-content {
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            font-size: 18px;
+            margin: 15px 0;
+            color: #555;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            color: #4e54c8;
+            font-size: 24px;
+        }
+
+        body.dark-theme .contact-card {
+            background: #2d2e32;
+        }
+
+        body.dark-theme .contact-item {
+            color: #ccc;
+        }
+
+        body.dark-theme .contact-icon {
+            color: #8f94fb;
+        }
+
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }

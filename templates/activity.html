@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peerlytix - Confidence Activity</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='peerlytix.css') }}">
+    <link rel="stylesheet" href="/static/activity.css">
+</head>
+
+<body>
+
+    <h1 class="brand-title">Peerlytix</h1>
+
+    <div class="game-container">
+
+        <!-- Game Stats -->
+        <div class="stats-bar" id="statsBar">
+            <span>Confidence: <span id="currentScore">50</span></span>
+            <span class="progress-indicator" id="progressText">Step 1/5</span>
+        </div>
+
+        <!-- Scenario View -->
+        <div id="scenarioView">
+            <div class="scenario-box">
+                <p class="scenario-text" id="scenarioText">Loading...</p>
+            </div>
+            <div class="options-grid" id="optionsContainer">
+                <!-- Options injected via JS -->
+            </div>
+        </div>
+
+        <!-- Result View -->
+        <div id="resultView" class="result-view">
+            <h2>Activity Complete!</h2>
+            <span class="final-score" id="finalScoreDisplay">0</span>
+            <p class="feedback-text" id="feedbackText">Great job taking charge of your decisions.</p>
+
+            <button onclick="restartGame()" class="action-btn">Play Again</button>
+
+        </div>
+
+    </div>
+
+    <!-- Theme Toggle -->
+    <button class="floating-theme-btn" onclick="toggleTheme()" aria-label="Toggle Theme">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+
+    <script src="{{ url_for('static', filename='theme.js') }}"></script>
+    <script>
+        // Game Data
+        const scenarios = [
+            {
+                text: "A group of friends decides to mock a new student. They ask you to join in. What's your move?",
+                options: [
+                    { text: "Laugh along awkwardly to avoid conflict.", score: -10, icon: "fa-meh" },
+                    { text: "Tell them to stop, it's not cool.", score: +20, icon: "fa-hand-paper" },
+                    { text: "Walk away quietly.", score: +5, icon: "fa-walking" }
+                ]
+            },
+            {
+                text: "You have a big presentation tomorrow, but your friends want to go to a movie tonight.",
+                options: [
+                    { text: "Go to the movie and wing the presentation.", score: -15, icon: "fa-film" },
+                    { text: "Study first, maybe join them later if time permits.", score: +10, icon: "fa-clipboard-check" },
+                    { text: "Tell them you can't go because your goals matter.", score: +20, icon: "fa-bullseye" }
+                ]
+            },
+            {
+                text: "Someone criticizes your outfit online.",
+                options: [
+                    { text: "Delete the photo and feel bad.", score: -10, icon: "fa-trash" },
+                    { text: "Reply with an angry comment.", score: -5, icon: "fa-angry" },
+                    { text: "Ignore it. You like how you look.", score: +20, icon: "fa-check-circle" }
+                ]
+            },
+            {
+                text: "You see someone being bullied in the hallway.",
+                options: [
+                    { text: "Intervene and help the victim.", score: +25, icon: "fa-shield-alt" },
+                    { text: "Go find a teacher immediately.", score: +15, icon: "fa-user-tie" },
+                    { text: "Pretend you didn't see anything.", score: -10, icon: "fa-eye-slash" }
+                ]
+            },
+            {
+                text: "You made a mistake in class and everyone laughed.",
+                options: [
+                    { text: "Laugh with them and learn from it.", score: +20, icon: "fa-laugh-beam" },
+                    { text: "Run out of the room embarrassed.", score: -10, icon: "fa-running" },
+                    { text: "Blame someone else.", score: -15, icon: "fa-finger-print" }
+                ]
+            }
+        ];
+
+        let currentStep = 0;
+        let score = 50; // Starting score
+
+        const scenarioText = document.getElementById('scenarioText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const currentScoreEl = document.getElementById('currentScore');
+        const progressText = document.getElementById('progressText');
+        const scenarioView = document.getElementById('scenarioView');
+        const resultView = document.getElementById('resultView');
+        const finalScoreDisplay = document.getElementById('finalScoreDisplay');
+        const feedbackText = document.getElementById('feedbackText');
+        const statsBar = document.getElementById('statsBar');
+
+        function loadScenario() {
+            const data = scenarios[currentStep];
+            scenarioText.innerText = data.text;
+            progressText.innerText = `Step ${currentStep + 1}/${scenarios.length}`;
+
+            optionsContainer.innerHTML = '';
+
+            data.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerHTML = `<i class="fas ${opt.icon}"></i> ${opt.text}`;
+                btn.onclick = () => makeChoice(opt.score);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function makeChoice(points) {
+            score += points;
+            if (score > 100) score = 100;
+            if (score < 0) score = 0;
+
+            currentScoreEl.innerText = score;
+
+            currentStep++;
+            if (currentStep < scenarios.length) {
+                // creating a smooth transition effect
+                optionsContainer.style.opacity = '0';
+                scenarioText.style.opacity = '0';
+                setTimeout(() => {
+                    loadScenario();
+                    optionsContainer.style.opacity = '1';
+                    scenarioText.style.opacity = '1';
+                }, 300);
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            scenarioView.style.display = 'none';
+            statsBar.style.display = 'none';
+            resultView.style.display = 'block';
+
+            // Animation for score
+            let displayScore = 0;
+            const interval = setInterval(() => {
+                displayScore += 1;
+                finalScoreDisplay.innerText = displayScore;
+                if (displayScore >= score) {
+                    finalScoreDisplay.innerText = score; // ensure exact
+                    clearInterval(interval);
+                }
+            }, 15);
+
+            // Feedback logic
+            if (score >= 80) {
+                finalScoreDisplay.style.color = "#1dd1a1";
+                feedbackText.innerText = "Fantastic! You have rock-solid self-confidence and make great choices.";
+            } else if (score >= 50) {
+                finalScoreDisplay.style.color = "#feca57";
+                feedbackText.innerText = "Good job! You're on the right track, but there's room to grow even stronger.";
+            } else {
+                finalScoreDisplay.style.color = "#ff6b6b";
+                feedbackText.innerText = "Don't be discouraged. building confidence takes time. Keep practicing positive choices!";
+            }
+        }
+
+        function restartGame() {
+            currentStep = 0;
+            score = 50;
+            currentScoreEl.innerText = score;
+            resultView.style.display = 'none';
+            scenarioView.style.display = 'block';
+            statsBar.style.display = 'flex';
+            loadScenario();
+        }
+
+        // Init
+        loadScenario();
+
+    </script>
+</body>
+
+</html>

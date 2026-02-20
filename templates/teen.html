@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Peerlytix | Teen</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/peerlytix.css">
+    <link rel="stylesheet" href="/static/teen.css">
+</head>
+
+<body>
+    <div class="wrapper" style="position: relative;">
+
+
+
+        <a href="/" class="floating-home-btn" id="floatingHomeBtn" aria-label="Go to Home"><i
+                class="fas fa-home"></i></a>
+        <button class="floating-theme-btn" onclick="toggleTheme()" aria-label="Toggle Theme"><i class="fas fa-moon"
+                id="themeIcon"></i></button>
+
+        <h1 id="mainTitle" style="text-align: center; margin-bottom: 10px; color: var(--primary);">Peerlytix</h1>
+
+        <h2 class="role-heading"
+            style="text-align: center; font-size: 28px; font-weight: 700; color: var(--text); margin-bottom: 20px;">Teen
+            Page</h2>
+
+        <h2 id="pageHeading" style="text-align: center;">Select a Category</h2>
+
+        <div class="peer-grid" id="peerSection">
+            <div class="tip-card" onclick="startFlow('mental')"><span
+                    class="material-icons-round icon-mental">psychology</span>
+                <p>Mental Health</p>
+            </div>
+            <div class="tip-card" onclick="startFlow('friends')"><span
+                    class="material-icons-round icon-friends">diversity_3</span>
+                <p>Friends</p>
+            </div>
+            <div class="tip-card" onclick="startFlow('family')"><span
+                    class="material-icons-round icon-family">family_restroom</span>
+                <p>Family</p>
+            </div>
+            <div class="tip-card" onclick="startFlow('relationship')"><span
+                    class="material-icons-round icon-relationship">favorite</span>
+                <p>Relationships</p>
+            </div>
+            <div class="tip-card" onclick="startFlow('school')"><span
+                    class="material-icons-round icon-school">school</span>
+                <p>School</p>
+            </div>
+            <div class="tip-card" onclick="startFlow('work')"><span class="material-icons-round icon-work">work</span>
+                <p>Part-time Work</p>
+            </div>
+            <div class="tip-card" onclick="startFlow('physical')"><span
+                    class="material-icons-round icon-physical">fitness_center</span>
+                <p>Physical Health</p>
+            </div>
+            <div class="tip-card" onclick="startFlow('looks')"><span
+                    class="material-icons-round icon-looks">face_retouching_natural</span>
+                <p>Appearance</p>
+            </div>
+        </div>
+
+        <section id="questionSection" class="hidden">
+            <div class="container" style="max-width: 700px; padding:0;">
+                <div class="progress-container">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p style="text-align:right; font-size:14px; font-weight:600; color:var(--text-light); margin-bottom:15px;"
+                    id="qCount">Question 1/5</p>
+
+                <div class="question-card" id="qCard">
+                    <h2 id="questionText"></h2>
+                    <div class="options-grid">
+                        <button class="option-btn" onclick="answer(1)"><i class="fas fa-times"
+                                style="color:#ff6b6b;"></i><span>No</span></button>
+                        <button class="option-btn" onclick="answer(0)"><i class="fas fa-question"
+                                style="color:#feca57;"></i><span>Sometimes</span></button>
+                        <button class="option-btn" onclick="answer(-1)"><i class="fas fa-check"
+                                style="color:#1dd1a1;"></i><span>Yes</span></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="scenarioSection" class="hidden">
+            <div class="scenario-card">
+                <span class="material-icons-round scenario-icon">lightbulb</span>
+                <h2>What Would You Do?</h2>
+                <p style="font-size: 16px; line-height: 1.6; color: var(--text);">
+                    You face a tough choice where everyone else is doing it. Do you follow or lead?
+                </p>
+                <div class="scenario-opts">
+                    <button class="scenario-btn" onclick="finishGame()"><i class="fas fa-hand-paper"
+                            style="color:#ff6b6b;"></i> Stand My Ground</button>
+                    <button class="scenario-btn" onclick="finishGame()"><i class="fas fa-user-friends"
+                            style="color:#54a0ff;"></i> Seek Advice</button>
+                    <button class="scenario-btn" onclick="finishGame()"><i class="fas fa-walking"
+                            style="color:#1dd1a1;"></i> Walk Away</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const questionsData = {
+            mental: [
+                "Do you feel stressed or anxious because of peers?",
+                "Do friends affect your mood negatively?",
+                "Do you hide your feelings from others?",
+                "Do you compare yourself with friends?",
+                "Do you feel pressured to act happy or normal?"
+            ],
+            friends: [
+                "Do you feel pressured to do what friends want?",
+                "Do you fear losing friends if you say no?",
+                "Do you follow friends even if you know it's wrong?",
+                "Do you agree with friends to fit in?",
+                "Do friends make you do risky activities?"
+            ],
+            family: [
+                "Do family expectations influence your decisions?",
+                "Do you hide things from family to avoid conflict?",
+                "Do you follow family advice blindly?",
+                "Do you fear disappointing family?",
+                "Do family opinions affect your confidence?"
+            ],
+            relationship: [
+                "Do you feel pressured in a relationship?",
+                "Do you compromise your values to keep peace?",
+                "Do you fear rejection from partner?",
+                "Do friends influence your relationships?",
+                "Do you follow relationship trends online?"
+            ],
+            school: [
+                "Do classmates pressure you to cheat?",
+                "Do you feel forced to join activities?",
+                "Do you worry about fitting in at school?",
+                "Do you compare yourself to others?",
+                "Do teachers or peers influence your choices?"
+            ],
+            work: [
+                "Do colleagues pressure you at work?",
+                "Do you fear asking for help?",
+                "Do you feel stressed because of work peers?",
+                "Do you follow peer behavior blindly?",
+                "Do you compromise your values at work?"
+            ],
+            physical: [
+                "Do peers influence your diet choices?",
+                "Do you feel pressured to exercise in a certain way?",
+                "Do you compare your body to others?",
+                "Do you follow trends for appearance?",
+                "Do peers affect your physical confidence?"
+            ],
+            looks: [
+                "Do you feel pressured to look a certain way?",
+                "Do you compare your appearance to others?",
+                "Do you follow social media beauty trends?",
+                "Do you feel judged by your peers about looks?",
+                "Do appearance pressures affect your confidence?"
+            ]
+        };
+
+        let currentPeer = '';
+        let index = 0;
+        let score = 0;
+
+
+
+        function goBack() {
+            const qSection = document.getElementById('questionSection');
+            const scenSection = document.getElementById('scenarioSection');
+
+            if (!scenSection.classList.contains('hidden')) {
+                backToGrid();
+                return;
+            }
+
+            if (!qSection.classList.contains('hidden')) {
+                if (index > 0) {
+                    index--;
+                    loadQ();
+                } else {
+                    backToGrid();
+                }
+                return;
+            }
+            window.location.href = '/';
+        }
+
+        function backToGrid() {
+            document.getElementById('questionSection').classList.add("hidden");
+            document.getElementById('scenarioSection').classList.add("hidden");
+            document.getElementById('peerSection').classList.remove("hidden");
+            document.getElementById('pageHeading').classList.remove("hidden");
+        }
+
+        function startFlow(peer) {
+            currentPeer = peer;
+            index = 0;
+            window.userAnswers = [];
+            document.getElementById('pageHeading').classList.add("hidden");
+            document.getElementById('peerSection').classList.add("hidden");
+            document.getElementById('questionSection').classList.remove("hidden");
+            loadQ();
+        }
+
+        function loadQ() {
+            const list = questionsData[currentPeer];
+            const qText = document.getElementById('questionText');
+            const qCount = document.getElementById('qCount');
+            const progress = document.getElementById('progressFill');
+
+            qText.innerText = list[index];
+            qCount.innerText = `Question ${index + 1}/${list.length}`;
+            const pct = ((index) / list.length) * 100;
+            progress.style.width = pct + "%";
+
+            const card = document.getElementById('qCard');
+            card.style.animation = 'none';
+            card.offsetHeight;
+            card.style.animation = 'slideUp 0.4s ease-out';
+        }
+
+        function answer(val) {
+            window.userAnswers = window.userAnswers || [];
+            window.userAnswers[index] = val;
+            index++;
+            const list = questionsData[currentPeer];
+            const progress = document.getElementById('progressFill');
+            progress.style.width = ((index) / list.length) * 100 + "%";
+
+            if (index < list.length) {
+                setTimeout(() => loadQ(), 300);
+            } else {
+                setTimeout(() => {
+                    document.getElementById('questionSection').classList.add("hidden");
+                    document.getElementById('scenarioSection').classList.remove("hidden");
+                }, 300);
+            }
+        }
+
+        function finishGame() {
+            document.getElementById('floatingHomeBtn').classList.add('hidden');
+
+            let totalRaw = 0;
+            if (window.userAnswers) {
+                for (let v of window.userAnswers) totalRaw += v;
+            }
+
+            let finalScore = Math.min(100, Math.max(0, (totalRaw + 5) * 10));
+            let rating = "Low";
+            if (finalScore >= 80) rating = "High";
+            else if (finalScore >= 50) rating = "Medium";
+
+            const name = localStorage.getItem("peerlytix_name") || "Guest";
+            const role = localStorage.getItem("peerlytix_role") || "Teen";
+
+            // Format peertype
+            const peertype = currentPeer.charAt(0).toUpperCase() + currentPeer.slice(1);
+
+            const form = document.createElement("form");
+            form.method = "POST";
+            form.action = "/submit_result";
+
+            const fields = { name, role, peertype, score: finalScore, rating };
+
+            for (const key in fields) {
+                const input = document.createElement("input");
+                input.type = "hidden";
+                input.name = key;
+                input.value = fields[key];
+                form.appendChild(input);
+            }
+            document.body.appendChild(form);
+            form.submit();
+        }
+    </script>
+
+    <script src="/static/theme.js"></script>
+</body>
+
+</html>

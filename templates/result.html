@@ -1,0 +1,194 @@
+<!-- 
+    Peerlytix Result Page 
+    Displays the user's confidence score, motivational videos, and personalized results.
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peerlytix Result</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='peerlytix.css') }}">
+    <link rel="stylesheet" href="/static/result.css">
+</head>
+
+<body>
+    <!-- Top Left Go Back Button -->
+    <div class="result-container">
+        <!-- 1. Header Info -->
+        <h1 class="brand-title" style="margin-bottom: 5px;">Peerlytix</h1>
+        <h2 style="color: var(--text-light); font-size: 1.2rem; margin-bottom: 20px;">Self-Confidence Score</h2>
+
+        <div class="user-info">
+            <h3 id="displayUserName" style="margin:0; color:var(--text); font-size: 1.25rem;">{{ name }}</h3>
+            <p id="displayUserRole" style="margin: 5px 0;">{{ peertype }} | {{ role }}</p>
+        </div>
+
+        <!-- Score Animation -->
+        <div class="progress-wrapper">
+            <div class="progress-circle" id="progressCircle">
+                <div class="progress-inner">
+                    <span class="score-number" id="scoreNumber">0%</span>
+                    <span class="score-label">Confidence</span>
+                </div>
+            </div>
+        </div>
+
+        <input type="hidden" id="selectedRating" value="0">
+
+        <!-- 3. Motivational Quote -->
+        <div class="section-box quote-box">
+            <div class="section-title">
+                <i class="fas fa-quote-left" style="color:#feca57;"></i> Motivation
+            </div>
+            <div class="section-content">
+                "{{ quote }}"
+            </div>
+        </div>
+
+        <!-- 4. Video & Activity Buttons Group -->
+        <div class="actions-group">
+            <div class="video-container" style="margin-bottom: 20px;">
+                <p style="margin-bottom: 10px; font-weight: 600; color: var(--text);">
+                    <i class="fab fa-youtube" style="color: #ff0000;"></i> Recommended for You
+                </p>
+                <div
+                    style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                    {% if score|int < 40 %} <iframe
+                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+                        src="https://www.youtube.com/embed/26U_seo0a1g" title="Powerful Comeback Motivation"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+                        {% elif score|int <= 70 %} <iframe
+                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+                            src="https://www.youtube.com/embed/w-HYZv6HzAs" title="Confidence Building Tips"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen></iframe>
+                            {% else %}
+                            <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+                                src="https://www.youtube.com/embed/hiiEeMN7vbQ" title="Growth Mindset & Success"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen></iframe>
+                            {% endif %}
+                </div>
+            </div>
+
+            <!-- Feedback Button -->
+            <button id="feedbackBtn" class="action-btn">
+                <i class="fas fa-comment-dots"></i> Give Feedback
+            </button>
+
+            <!-- Rating Section -->
+            <div style="margin-top: 15px; text-align: center;">
+                <p style="margin-bottom: 5px; font-weight: 600; color: var(--text);">Give us your rating</p>
+                <div class="star-rating" id="starRating" style="margin: 0 auto;">
+                    <i class="fas fa-star" data-value="1" onclick="setRating(1)"></i>
+                    <i class="fas fa-star" data-value="2" onclick="setRating(2)"></i>
+                    <i class="fas fa-star" data-value="3" onclick="setRating(3)"></i>
+                    <i class="fas fa-star" data-value="4" onclick="setRating(4)"></i>
+                    <i class="fas fa-star" data-value="5" onclick="setRating(5)"></i>
+                </div>
+            </div>
+
+            <!-- Feedback Form -->
+            <div id="feedbackForm"
+                style="display:none; text-align: left; background: var(--bg); padding: 15px; border-radius: 12px; border:1px solid var(--border-color);">
+                <textarea id="feedbackText" placeholder="Share your thoughts..."
+                    style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ddd; min-height: 80px; margin-bottom: 10px; font-family: inherit; background: var(--surface); color: var(--text);"></textarea>
+                <button onclick="submitFeedback()" class="action-btn"
+                    style="height: 40px; font-size: 14px;">Submit</button>
+            </div>
+
+            <!-- Dynamic Return Button -->
+            <a id="roleReturnBtn" href="/{{ role|lower }}" class="action-btn" style="background: var(--secondary);">
+                <i class="fas fa-undo-alt"></i> Back to {{ role }} Section
+            </a>
+
+            <a href="/" class="home-btn">
+                <i class="fas fa-home"></i> Go to Home
+            </a>
+        </div>
+    </div>
+
+    <!-- Theme Toggle -->
+    <!-- Theme Toggle -->
+    <button class="floating-theme-btn" id="themeToggle" aria-label="Toggle Theme">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='theme.js') }}"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const finalScore = parseInt("{{ score|default(0) }}");
+            const savedRating = "{{ rating|default('Low') }}";
+
+            // Progress Circle Logic
+            const circle = document.getElementById('progressCircle');
+            const number = document.getElementById('scoreNumber');
+            let counter = 0;
+            const duration = 1500;
+            const stepTime = 15;
+            const steps = duration / stepTime;
+            const increment = finalScore / steps;
+
+            const interval = setInterval(() => {
+                counter += increment;
+                if (counter >= finalScore) {
+                    counter = finalScore;
+                    clearInterval(interval);
+                }
+                number.innerText = Math.round(counter) + "%";
+                const deg = counter * 3.6;
+                circle.style.background = `conic-gradient(var(--primary) ${deg}deg, #e0e0e0 0deg)`;
+            }, stepTime);
+
+            // Initialize star rating based on score
+            const initialRating = Math.ceil(finalScore / 20) || 1; // 100 -> 5, 0 -> 1
+            setRating(initialRating);
+        });
+
+
+        // --- FEEDBACK LOGIC ---
+        const feedbackBtn = document.getElementById('feedbackBtn');
+        if (feedbackBtn) {
+            feedbackBtn.addEventListener('click', () => {
+                const form = document.getElementById('feedbackForm');
+                form.style.display = form.style.display === 'none' ? 'block' : 'none';
+            });
+        }
+
+        function setRating(val) {
+            document.getElementById('selectedRating').value = val;
+            const stars = document.querySelectorAll('#starRating i');
+            stars.forEach((star, idx) => {
+                if (idx < val) {
+                    star.classList.add('filled');
+                } else {
+                    star.classList.remove('filled');
+                }
+            });
+            console.log("Selected Rating:", val);
+        }
+
+        function submitFeedback() {
+            const text = document.getElementById('feedbackText').value;
+            const rating = document.getElementById('selectedRating').value;
+            if (text) {
+                alert(`Thank you for your ${rating}-star feedback!`);
+                document.getElementById('feedbackForm').style.display = 'none';
+            }
+        }
+    </script>
+
+</body>
+
+</html>

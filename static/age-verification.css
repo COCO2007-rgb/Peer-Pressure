@@ -1,0 +1,611 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+@keyframes gradient {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.container {
+    display: flex;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    max-width: 900px;
+    width: 100%;
+    min-height: 600px;
+}
+
+.illustration-box {
+    flex: 1;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    background-image: url('https://img.freepik.com/free-vector/mobile-login-concept-illustration_114360-83.jpg?w=740');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+}
+
+@media (max-width: 768px) {
+    .illustration-box {
+        display: none;
+    }
+}
+
+.illustration-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(78, 84, 200, 0.8), rgba(143, 148, 251, 0.4));
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+}
+
+.verify-box {
+    flex: 1;
+    padding: 40px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow-y: auto;
+}
+
+h2 {
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: 600;
+    font-size: 24px;
+    text-align: center;
+}
+
+/* Tabs */
+.auth-tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+}
+
+.auth-tab {
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #777;
+    position: relative;
+    flex: 1;
+    text-align: center;
+}
+
+.auth-tab.active {
+    color: #4e54c8;
+}
+
+.auth-tab.active::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #4e54c8;
+}
+
+/* Bootstrap Form Floating Overrides */
+body.dark-theme .form-floating>.form-control,
+body.dark-theme .form-floating>.form-select {
+    background-color: #1e293b;
+    /* Dark surface */
+    border-color: #334155;
+    color: #f8fafc;
+}
+
+/* Hover State */
+.form-floating>.form-control:hover,
+.form-floating>.form-select:hover {
+    border-color: #4e54c8;
+    /* Theme Primary */
+}
+
+body.dark-theme .form-floating>.form-control:hover,
+body.dark-theme .form-floating>.form-select:hover {
+    border-color: #818cf8;
+    /* Light Primary */
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #4e54c8;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(78, 84, 200, 0.1);
+    outline: none;
+}
+
+body.dark-theme input:focus,
+body.dark-theme select:focus,
+body.dark-theme textarea:focus {
+    background-color: #1e293b;
+    border-color: #818cf8;
+    box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.15);
+}
+
+/* --- CUSTOM DROPDOWN STYLES --- */
+.custom-options-menu {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+.custom-options-menu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.custom-option {
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+    font-size: 15px;
+}
+
+.custom-option:last-child {
+    border-bottom: none;
+}
+
+.custom-option i.icon {
+    width: 20px;
+    text-align: center;
+    color: #64748b;
+    transition: color 0.2s;
+}
+
+.custom-option:hover {
+    background-color: #f8fafc;
+    padding-left: 20px;
+    /* Slide effect */
+}
+
+.custom-option:hover i.icon {
+    color: #4e54c8;
+}
+
+.custom-option.selected {
+    background-color: #eef2ff;
+    color: #4e54c8;
+    font-weight: 600;
+}
+
+.custom-option.selected i.icon {
+    color: #4e54c8;
+}
+
+.custom-option .check {
+    margin-left: auto;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.2s back;
+    color: #4e54c8;
+}
+
+.custom-option.selected .check {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Dark Mode for Custom Dropdown */
+body.dark-theme .custom-options-menu {
+    background: #1e293b;
+    border-color: #334155;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-theme .custom-option {
+    border-bottom-color: #334155;
+    color: #cbd5e1;
+}
+
+body.dark-theme .custom-option:hover {
+    background-color: #334155;
+}
+
+body.dark-theme .custom-option.selected {
+    background-color: rgba(78, 84, 200, 0.2);
+    color: #818cf8;
+}
+
+body.dark-theme .custom-option.selected i.icon,
+body.dark-theme .custom-option.selected .check {
+    color: #818cf8;
+}
+
+/* Bootstrap Form Floating Overrides */
+.form-control,
+.form-select {
+
+    border-radius: 25px;
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+    font-size: 16px;
+    color: #333;
+}
+
+/* Specific Select Styles */
+.form-floating,
+.form-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%234e54c8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1.5rem center;
+    background-size: 16px 12px;
+    padding-right: 2.5rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #4e54c8;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(78, 84, 200, 0.1);
+}
+
+/* Improved Dropdown Options CSS */
+.form-select option {
+    padding: 12px;
+    font-size: 15px;
+    /* Slightly larger */
+    background-color: #fff;
+    color: #333;
+    cursor: pointer;
+}
+
+/* Hover & Selection State (Limited Browser Support) */
+.form-select option:checked,
+.form-select option:hover {
+    box-shadow: 0 0 10px 100px #ebebfd inset;
+    /* Force background change */
+    color: #4e54c8;
+    font-weight: 600;
+}
+
+/* Dark Mode Options Support */
+body.dark-theme .form-select option {
+    background-color: #1e293b;
+    color: #f8fafc;
+}
+
+body.dark-theme .form-select option:checked,
+body.dark-theme .form-select option:hover {
+    box-shadow: 0 0 10px 100px #334155 inset;
+    color: #818cf8;
+}
+
+.form-floating>label {
+    padding-left: 25px;
+    /* Align label better */
+}
+
+.form-group {
+    margin-bottom: 15px;
+    position: relative;
+}
+
+/* Action Buttons */
+.action-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 25px;
+    border: none;
+    background: linear-gradient(to right, #4e54c8, #8f94fb);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 10px rgba(78, 84, 200, 0.3);
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(78, 84, 200, 0.4);
+}
+
+.action-btn.secondary {
+    background: #fff;
+    color: #4e54c8;
+    border: 1px solid #4e54c8;
+    box-shadow: none;
+}
+
+.action-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Helpers */
+.hidden {
+    display: none !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Loader */
+.loader {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #4e54c8;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+    margin: 10px auto;
+    display: none;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* New Title Style */
+.main-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    color: #4e54c8;
+    margin-bottom: 5px;
+    margin-top: 0;
+    background: -webkit-linear-gradient(#4e54c8, #8f94fb);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* OTP Section Spacing */
+#emailSection {
+    margin-top: 20px;
+}
+
+.otp-container {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 15px 0;
+}
+
+.otp-input {
+    width: 40px !important;
+    height: 45px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 5px !important;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+/* Error Message Styling */
+.error {
+    color: #e74c3c;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 5px;
+    margin-left: 15px;
+    display: none;
+    text-align: left;
+}
+
+/* Custom Dropdown Styles (Keeping as is to avoid broken layout) */
+.custom-dropdown-container {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.custom-dropdown-trigger {
+    width: 100%;
+    padding: 16px 15px;
+    /* Match form-floating height roughly */
+    border-radius: 25px;
+    border: 1px solid #ddd;
+    background: #f9f9f9;
+    font-size: 14px;
+    color: #555;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* --- Simple Form Styling --- */
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4e54c8;
+    margin-bottom: 6px;
+    margin-left: 10px;
+}
+
+.form-control {
+    border-radius: 15px !important;
+    padding: 12px 20px !important;
+    border: 1px solid #ddd !important;
+    background-color: #f9f9f9 !important;
+    font-size: 15px !important;
+    height: auto !important;
+}
+
+body.dark-theme .form-group label {
+    color: #818cf8;
+}
+
+body.dark-theme .form-control {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+/* 5. Wider Form */
+.container {
+    max-width: 1100px !important;
+    /* Make Sign-Up Form Wider */
+    width: 95%;
+}
+
+.login-box {
+    width: 100%;
+    padding: 40px;
+}
+
+.illustration-box {
+    background-size: cover;
+    /* Ensure image covers */
+}
+
+/* Validation Message Styling */
+.validation-msg {
+    color: #dc3545;
+    /* Red */
+    font-size: 0.85rem;
+    margin-top: 4px;
+    margin-left: 15px;
+    text-align: left;
+    min-height: 1.2em;
+    /* Prevent layout jump */
+    font-weight: 500;
+}
+
+.valid-input {
+    border-color: #198754 !important;
+    /* Green */
+}
+
+.invalid-input {
+    border-color: #dc3545 !important;
+    /* Red */
+}
+
+
+.custom-dropdown-trigger:hover {
+    background: #fff;
+    border-color: #aaa;
+}
+
+.custom-dropdown-options {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    z-index: 100;
+    display: none;
+    overflow: hidden;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.custom-dropdown-options.show {
+    display: block;
+}
+
+.custom-option {
+    padding: 12px 20px;
+    cursor: pointer;
+    color: #333;
+}
+
+.custom-option:hover {
+    background: #f0f0ff;
+    color: #4e54c8;
+}
+
+/* Progress Bar */
+.progress-container {
+    width: 100%;
+    height: 4px;
+    background-color: #eee;
+    margin-top: 5px;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ee7752, #e73c7e);
+    transition: width 0.3s ease;
+}
+
+/* Links */
+.resend-link {
+    font-size: 13px;
+    color: #777;
+    text-decoration: underline;
+    cursor: pointer;
+    margin-top: 10px;
+    display: block;
+    text-align: center;
+}

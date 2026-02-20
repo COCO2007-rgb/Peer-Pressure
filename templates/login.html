@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Peerlytix</title>
+
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- External CSS (FLASK SAFE) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='peerlytix.css') }}">
+
+    <!-- Material Icons & Custom Styles for Tips -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <style>
+        
+    </style>
+</head>
+
+<body>
+
+    <!-- AGE NAVBAR (PRIMARY) -->
+    <div class="age-nav">
+        <a href="#" onclick="goVerify('child')">
+            <span class="material-icons-round">child_care</span> Child (8–12)
+        </a>
+        <a href="#" onclick="goVerify('teen')">
+            <i class="fas fa-user-graduate"></i> Teens (13–17)
+        </a>
+        <a href="#" onclick="goVerify('adult')">
+            <i class="fas fa-briefcase"></i> Adult (18–25)
+        </a>
+        <a href="#" onclick="goVerify('adultplus')">
+            <span class="material-icons-round">workspace_premium</span> Parent Or 25+
+        </a>
+        <a href="/admin">
+            <i class="fas fa-user-shield"></i> Admin
+        </a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <h1>Peerlytix</h1>
+
+        <!-- CARD 1 -->
+        <div class="section first-card">
+            <div>
+                <h2>What is Peer Pressure?</h2>
+                <p>
+                    Peer pressure is when people around you influence how you think,
+                    behave, or make decisions. It can be positive or negative and
+                    affects people of all ages.
+                </p>
+                <p>
+                    It can happen in schools, colleges, friend circles, workplaces,
+                    and even on social media platforms.
+                </p>
+                <ul>
+                    <li>Can affect confidence and self-esteem</li>
+                    <li>Can influence risky or healthy choices</li>
+                    <li>Everyone experiences it at some stage</li>
+                    <li>Online peer pressure is increasing</li>
+                </ul>
+            </div>
+            <img src="{{ url_for('static', filename='images/img1.jpeg') }}" alt="Peer Pressure Illustration">
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="section second-card2">
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d" alt="Social Interaction">
+            <div>
+                <h2>About This Website</h2>
+                <p>
+                    Peerlytix is an educational platform that helps users understand
+                    peer pressure through awareness, age-based scenarios, and
+                    self-reflection activities.
+                </p>
+                <p>
+                    Content is customized for children, teens, and adults to ensure
+                    relevance and safety.
+                </p>
+                <p>
+                    The goal is to encourage confident decision-making and healthy
+                    social behavior.
+                </p>
+            </div>
+        </div>
+
+        <!-- TIPS -->
+        <div class="tips-section">
+            <h2>Staying Strong</h2>
+            <div class="tips-grid">
+
+                <div class="tip-card" onclick="openCardModal('no')">
+                    <span class="material-icons-round icon-no">front_hand</span>
+                    <p>Say “No” confidently</p>
+                </div>
+
+                <div class="tip-card" onclick="openCardModal('humour')">
+                    <span class="material-icons-round icon-humour">sentiment_very_satisfied</span>
+                    <p>Use humour</p>
+                </div>
+
+                <div class="tip-card" onclick="openCardModal('walk')">
+                    <span class="material-icons-round icon-walk">directions_walk</span>
+                    <p>Walk away</p>
+                </div>
+
+                <div class="tip-card" onclick="openCardModal('honest')">
+                    <span class="material-icons-round icon-honest">verified</span>
+                    <p>Be honest</p>
+                </div>
+
+                <div class="tip-card" onclick="openCardModal('talk')">
+                    <span class="material-icons-round icon-talk">forum</span>
+                    <p>Talk to someone</p>
+                </div>
+
+                <div class="tip-card" onclick="openCardModal('limits')">
+                    <span class="material-icons-round icon-limits">speed</span>
+                    <p>Know your limits</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-grid" style="display:flex; justify-content:center; gap:30px; padding:20px;">
+            <a href="/faq.html" style="color:white; text-decoration:none;"><i class="fas fa-question-circle"></i>
+                FAQs</a>
+            <a href="/help.html" style="color:white; text-decoration:none;"><i class="fas fa-hands-helping"></i> Get
+                Help</a>
+            <a href="/about.html" style="color:white; text-decoration:none;"><i class="fas fa-info-circle"></i>
+                About</a>
+            <a href="/contact.html" style="color:white; text-decoration:none;"><i class="fas fa-envelope"></i>
+                Contact</a>
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Peerlytix • Educational Project
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button onclick="scrollToTop()" id="backToTopBtn"
+        style="display:none; position:fixed; bottom:20px; right:20px; padding:10px 15px; background:var(--primary); color:white; border:none; border-radius:50%; cursor:pointer; font-size:18px; z-index:1000;"><i
+            class="fas fa-arrow-up"></i></button>
+
+    <!-- Floating Theme Toggle -->
+    <button onclick="toggleTheme()" id="themeToggleBtn"
+        style="position:fixed; bottom:80px; right:20px; width:50px; height:50px; background:#333; color:#facc15; border:none; border-radius:50%; box-shadow:0 4px 10px rgba(0,0,0,0.2); cursor:pointer; font-size:22px; transition:transform 0.3s; z-index:1000; display:flex; justify-content:center; align-items:center;">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- MODAL -->
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='theme.js') }}"></script>
+    <script>
+        /* ===== REQUIRED MODAL REFERENCES ===== */
+        const modal = document.getElementById("infoModal");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalBody = document.getElementById("modalBody");
+        const closeBtn = document.querySelector(".close-btn");
+
+        closeBtn.onclick = () => modal.style.display = "none";
+        window.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
+
+        /* ===== NAVBAR MODALS ===== */
+        function openModal(type) {
+            modal.style.display = "flex";
+
+            if (type === "faq" || type === "help" || type === "about" || type === "contact") {
+                // These are now external links in the footer, but keeping the JS just in case links are clicked elsewhere or cached
+                window.location.href = "/" + type + ".html";
+            }
+        }
+
+        /* ===== CARD MODALS ===== */
+        function openCardModal(type) {
+            const data = {
+                no: ["🚫 Say No Confidently", "Clear refusal protects your values.", "One day, Sarah was offered a cigarette by her cool friends. She was scared they'd laugh, but she stood tall and said, 'No thanks, I don't smoke.' Surprisingly, they respected her more for it."],
+                humour: ["😄 Use Humour", "Humour reduces tension.", "When pressed to skip class, Mike laughed, 'I can't afford to be any less smart than I already am!' The group chuckled, and the pressure dissolved instantly."],
+                walk: ["🚶 Walk Away", "Leaving is strength.", "At a party where alcohol appeared, Jenny felt unsafe. Instead of arguing, she simply texted her dad and walked to the door. Her safety mattered more than their opinion."],
+                honest: ["💬 Be Honest", "Honesty builds respect.", "Tom admitted, 'I'm just not comfortable with that.' His honesty was refreshing, and it encouraged others who felt the same way to speak up."],
+                talk: ["🤝 Talk to Someone", "Sharing reduces stress.", "Feeling overwhelmed by online bullying, Emily talked to her teacher. It wasn't 'snitching'; it was taking control. The burden was lifted immediately."],
+                limits: ["🧭 Know Your Limits", "Boundaries prevent regret.", "David knew he had to be home by 10. When friends pushed him to stay, he checked his watch. 'My time, my rules,' he thought, and headed home without regret."]
+            };
+
+            modal.style.display = "flex";
+            modalTitle.innerHTML = data[type][0];
+            modalBody.innerHTML = `
+                <p style='font-size:18px; color:var(--primary); font-weight:600; margin-bottom:10px;'>${data[type][1]}</p>
+                <div style='background:#f9f9f9; padding:15px; border-left:4px solid var(--secondary); border-radius:5px;'>
+                    <p style='font-style:italic; color:#555;'>${data[type][2]}</p>
+                </div>
+            `;
+        }
+
+        function goVerify(role) {
+            window.location.href = "/verify?role=" + role;
+        }
+
+        // Back to Top Logic
+        const btn = document.getElementById("backToTopBtn");
+        window.onscroll = function () {
+            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                btn.style.display = "block";
+            } else {
+                btn.style.display = "none";
+            }
+        };
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+    </script>
+
+</body>
+
+</html>

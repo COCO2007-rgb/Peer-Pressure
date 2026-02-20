@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Peerlytix - FAQs</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/peerlytix.css">
+    <link rel="stylesheet" href="/static/faq.css">
+</head>
+
+<body>
+
+    <!-- BRANDING HEADER (NO HOME BUTTON) -->
+    <div style="text-align: center; padding: 40px 20px; background-color: var(--surface);">
+        <h1 style="font-size: 48px; color: var(--primary); font-weight: 700; margin: 0;">Peerlytix</h1>
+    </div>
+
+    <div class="page-content">
+        <h1 style="text-align:center; margin-bottom:40px; color:var(--primary);">Frequently Asked Questions</h1>
+
+        <div class="faq-item">
+            <div class="faq-question">What is Peerlytix?</div>
+            <div class="faq-answer">Peerlytix is a platform dedicated to raising awareness about peer pressure across
+                different age groups. It offers tailored content and scenarios to help users make better decisions.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">How are roles assigned?</div>
+            <div class="faq-answer">Roles (Child, Teen, Adult, Adult+) are automatically assigned based on the age you
+                provide during registration. This ensures you see content relevant to your life stage.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">What is the OTP for?</div>
+            <div class="faq-answer">The One-Time Password (OTP) is used to verify your email address during sign-up to
+                ensure account security.OTP is looks like this 262007 (Every Time New Otp Generated)</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">How do I change the theme?</div>
+            <div class="faq-answer">You can toggle between Light and Dark mode by clicking the moon icon at 
+              bottom right  on any page.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">I'm an Admin, how do I log in?</div>
+            <div class="faq-answer">Click the "Admin" link in the main navigation bar on the home page. You will need
+                your Name, Username, and Password to access the dashboard.</div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-grid" style="display:flex; justify-content:center; gap:30px; padding:20px;">
+            <a href="/faq.html" style="color:white; text-decoration:none;"><i class="fas fa-question-circle"></i>
+                FAQs</a>
+            <a href="/help.html" style="color:white; text-decoration:none;"><i class="fas fa-hands-helping"></i> Get
+                Help</a>
+            <a href="/about.html" style="color:white; text-decoration:none;"><i class="fas fa-info-circle"></i>
+                About</a>
+            <a href="/contact.html" style="color:white; text-decoration:none;"><i class="fas fa-envelope"></i>
+                Contact</a>
+        </div>
+    
+        <div class="footer-bottom">
+            © 2026 Peerlytix • Educational Project
+        </div>
+    </footer>
+
+    <!-- FLOATING BUTTONS STACK (Bottom Right) -->
+
+    <!-- Back to Top (Only visible on scroll, at bottom) -->
+    <button onclick="scrollToTop()" id="backToTopBtn"
+        style="display:none; position:fixed; bottom:20px; right:20px; padding:10px 15px; background:var(--primary); color:white; border:none; border-radius:50%; cursor:pointer; font-size:18px; z-index:1000;"><i
+            class="fas fa-arrow-up"></i></button>
+
+    <!-- Theme Toggle (Above Back to Top) -->
+    <button onclick="toggleTheme()" id="themeToggleBtn"
+        style="position:fixed; bottom:80px; right:20px; width:50px; height:50px; background:#333; color:#facc15; border:none; border-radius:50%; box-shadow:0 4px 10px rgba(0,0,0,0.2); cursor:pointer; font-size:22px; transition:transform 0.3s; z-index:1000; display:flex; justify-content:center; align-items:center;">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Home Button (Top of stack) -->
+    <a href="/"
+        style="position:fixed; bottom:140px; right:20px; width:50px; height:50px; background:var(--primary); color:white; border-radius:50%; box-shadow:0 4px 10px rgba(0,0,0,0.2); display:flex; justify-content:center; align-items:center; text-decoration:none; font-size:20px; transition:transform 0.3s; z-index:1000;">
+        <i class="fas fa-home"></i>
+    </a>
+
+    <script src="/static/theme.js"></script>
+    <script>
+        // Back to Top Logic
+        const btn = document.getElementById("backToTopBtn");
+        window.onscroll = function () {
+            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                btn.style.display = "block";
+            } else {
+                btn.style.display = "none";
+            }
+        };
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Add simple hover scale via JS or trust inline transition
+        const homeBtn = document.querySelector('a[href="/"]');
+        if (homeBtn) {
+            homeBtn.addEventListener('mouseenter', () => homeBtn.style.transform = "scale(1.1)");
+            homeBtn.addEventListener('mouseleave', () => homeBtn.style.transform = "scale(1)");
+        }
+        const themeBtn = document.getElementById('themeToggleBtn');
+        if (themeBtn) {
+            themeBtn.addEventListener('mouseenter', () => themeBtn.style.transform = "scale(1.1)");
+            themeBtn.addEventListener('mouseleave', () => themeBtn.style.transform = "scale(1)");
+        }
+    </script>
+</body>
+
+</html>
